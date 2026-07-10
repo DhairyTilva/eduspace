@@ -1,0 +1,6 @@
+{
+  "name": "EduSpace",
+  "description": "A modern practical code repository and learning platform for B.Sc. IT students.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
