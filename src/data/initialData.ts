@@ -12,7 +12,7 @@ export const INITIAL_SUBJECTS: Subject[] = [
     icon: 'Code',
     description: 'Introduction to procedural programming, data types, structures, and memory management in C.',
     semester: 1,
-    teacherName: 'Prof. Rajesh Sharma',
+    teacherName: 'Prof. Vibhuti Rakholiya',
   },
   {
     id: 'data-structures',
@@ -20,7 +20,7 @@ export const INITIAL_SUBJECTS: Subject[] = [
     icon: 'Network',
     description: 'Implementation and analysis of stacks, queues, linked lists, trees, and graphs.',
     semester: 2,
-    teacherName: 'Dr. Anita Desai',
+    teacherName: 'Prof. Vibhuti Rakholiya',
   },
   {
     id: 'dbms',
@@ -28,7 +28,7 @@ export const INITIAL_SUBJECTS: Subject[] = [
     icon: 'Database',
     description: 'Relational database designs, normalization, advanced SQL queries, and transaction management.',
     semester: 3,
-    teacherName: 'Prof. Vikram Malhotra',
+    teacherName: 'Prof. Dhairy Tilva',
   },
   {
     id: 'python-programming',
@@ -36,7 +36,7 @@ export const INITIAL_SUBJECTS: Subject[] = [
     icon: 'FileCode',
     description: 'Rapid application development, data analysis, script writing, and object-oriented paradigms in Python.',
     semester: 3,
-    teacherName: 'Dr. Sunita Rao',
+    teacherName: 'Prof. Vibhuti Rakholiya',
   },
   {
     id: 'java-programming',
@@ -44,7 +44,7 @@ export const INITIAL_SUBJECTS: Subject[] = [
     icon: 'Coffee',
     description: 'Object-Oriented Programming, multithreading, exception handling, and GUI development using Java.',
     semester: 4,
-    teacherName: 'Prof. Ramesh Patel',
+    teacherName: 'Prof. Vibhuti Rakholiya',
   },
   {
     id: 'web-programming',
@@ -52,7 +52,7 @@ export const INITIAL_SUBJECTS: Subject[] = [
     icon: 'Globe',
     description: 'Full-stack development utilizing HTML5, CSS3, modern JavaScript, PHP, and MySQL integrations.',
     semester: 4,
-    teacherName: 'Dr. Meera Nair',
+    teacherName: 'Prof. Vibhuti Rakholiya',
   }
 ];
 
@@ -146,7 +146,7 @@ export const INITIAL_PRACTICALS: Practical[] = [
     theory: 'In a Relational Database, tables are linked to each other using Primary Keys and Foreign Keys. Standard joins allow retrieving composite data across tables:\n\n1. **INNER JOIN**: Returns records that have matching values in both tables.\n2. **LEFT JOIN** (or LEFT OUTER JOIN): Returns all records from the left table, and matching records from the right table. If no match, NULL values are returned for right-side columns.\n3. **RIGHT JOIN**: Returns all records from the right table, and matching records from the left table. If no match, NULLs populate the left-side columns.\n4. **FULL JOIN**: Returns all records when there is a match in either left or right table records.',
     algorithm: '1. Create "Students" table with columns: student_id (PK), first_name, email, and department_id.\n2. Create "Departments" table with columns: department_id (PK), department_name, and HOD.\n3. Insert seed data into both tables, making sure some students have no department, and some departments have no students to demonstrate outer join nulls.\n4. Write an INNER JOIN query to show only matched students & departments.\n5. Write a LEFT JOIN query to list all students, including those without assigned departments.\n6. Write a RIGHT JOIN query to list all departments, including those with zero student enrollment.\n7. Execute and record table outputs.',
     language: 'SQL',
-    code: `-- Setup the schema\nCREATE TABLE Departments (\n    department_id INT PRIMARY KEY,\n    department_name VARCHAR(50) NOT NULL,\n    hod_name VARCHAR(50)\n);\n\nCREATE TABLE Students (\n    student_id INT PRIMARY KEY,\n    first_name VARCHAR(50) NOT NULL,\n    email VARCHAR(100) UNIQUE,\n    department_id INT,\n    FOREIGN KEY (department_id) REFERENCES Departments(department_id)\n);\n\n-- Populate Departments\nINSERT INTO Departments VALUES (10, 'Information Technology', 'Dr. S. Patil');\nINSERT INTO Departments VALUES (20, 'Computer Science', 'Dr. A. Mehta');\nINSERT INTO Departments VALUES (30, 'Data Science', 'Dr. K. Joshi');\nINSERT INTO Departments VALUES (40, 'Biotechnology', 'Dr. R. Sen'); -- Has no students yet\n\n-- Populate Students\nINSERT INTO Students VALUES (101, 'Rahul', 'rahul@gmail.com', 10);\nINSERT INTO Students VALUES (102, 'Priya', 'priya@yahoo.com', 20);\nINSERT INTO Students VALUES (103, 'Amit', 'amit@outlook.com', 10);\nINSERT INTO Students VALUES (104, 'Sneha', 'sneha@gmail.com', NULL); -- Student with no department assigned\n\n-- 1. INNER JOIN (Only matched rows)\nSELECT s.student_id, s.first_name, d.department_name\nFROM Students s\nINNER JOIN Departments d ON s.department_id = d.department_id;\n\n-- 2. LEFT JOIN (All students, unmatched get NULL department)\nSELECT s.student_id, s.first_name, COALESCE(d.department_name, 'No Department Assigned') as department\nFROM Students s\nLEFT JOIN Departments d ON s.department_id = d.department_id;\n\n-- 3. RIGHT JOIN (All departments, unmatched get NULL student)\nSELECT d.department_id, d.department_name, s.first_name as student_name\nFROM Students s\nRIGHT JOIN Departments d ON s.department_id = d.department_id;`,
+    code: `-- Setup the schema\nCREATE TABLE Departments (\n    department_id INT PRIMARY KEY,\n    department_name VARCHAR(50) NOT NULL,\n    hod_name VARCHAR(50)\n);\n\nCREATE TABLE Students (\n    student_id INT PRIMARY KEY,\n    first_name VARCHAR(50) NOT NULL,\n    email VARCHAR(100) UNIQUE,\n    department_id INT,\n    FOREIGN KEY (department_id) REFERENCES Departments(department_id)\n);\n\n-- Populate Departments\nINSERT INTO Departments VALUES (10, 'Information Technology', 'Prof. Vibhuti Rakholiya');\nINSERT INTO Departments VALUES (20, 'Computer Science', 'Prof. Vibhuti Rakholiya');\nINSERT INTO Departments VALUES (30, 'Data Science', 'Prof. Vibhuti Rakholiya');\nINSERT INTO Departments VALUES (40, 'Biotechnology', 'Prof. Vibhuti Rakholiya'); -- Has no students yet\n\n-- Populate Students\nINSERT INTO Students VALUES (101, 'Rahul', 'rahul@gmail.com', 10);\nINSERT INTO Students VALUES (102, 'Priya', 'priya@yahoo.com', 20);\nINSERT INTO Students VALUES (103, 'Amit', 'amit@outlook.com', 10);\nINSERT INTO Students VALUES (104, 'Sneha', 'sneha@gmail.com', NULL); -- Student with no department assigned\n\n-- 1. INNER JOIN (Only matched rows)\nSELECT s.student_id, s.first_name, d.department_name\nFROM Students s\nINNER JOIN Departments d ON s.department_id = d.department_id;\n\n-- 2. LEFT JOIN (All students, unmatched get NULL department)\nSELECT s.student_id, s.first_name, COALESCE(d.department_name, 'No Department Assigned') as department\nFROM Students s\nLEFT JOIN Departments d ON s.department_id = d.department_id;\n\n-- 3. RIGHT JOIN (All departments, unmatched get NULL student)\nSELECT d.department_id, d.department_name, s.first_name as student_name\nFROM Students s\nRIGHT JOIN Departments d ON s.department_id = d.department_id;`,
     explanation: 'Lines 2-6: Creates the parent entity "Departments" which has department_id as Primary Key.\nLines 8-14: Creates the child entity "Students" which refers to "Departments" via a Foreign Key constraint. Note that student 104 is created with `NULL` department_id, which is allowed unless the column has a NOT NULL constraint.\nLines 30-33: The `INNER JOIN` query selects only rows that have matching values in both tables. Student Sneha (department_id is NULL) and Department Biotechnology (no matching student records) will be omitted.\nLines 35-38: The `LEFT JOIN` returns all students. The SQL `COALESCE` function is used to output a clean fallback string "No Department Assigned" if `d.department_name` is null.\nLines 40-43: The `RIGHT JOIN` returns all departments, showing Biotechnology with student_name as NULL since no students are registered under ID 40.',
     outputType: 'text',
     outputContent: `-- Output for 1. INNER JOIN\nSTUDENT_ID | FIRST_NAME | DEPARTMENT_NAME\n-----------+------------+------------------------\n101        | Rahul      | Information Technology\n102        | Priya      | Computer Science\n103        | Amit       | Information Technology\n\n-- Output for 2. LEFT JOIN\nSTUDENT_ID | FIRST_NAME | DEPARTMENT\n-----------+------------+------------------------\n101        | Rahul      | Information Technology\n102        | Priya      | Computer Science\n103        | Amit       | Information Technology\n104        | Sneha      | No Department Assigned\n\n-- Output for 3. RIGHT JOIN\nDEPARTMENT_ID | DEPARTMENT_NAME        | STUDENT_NAME\n--------------+------------------------+-------------\n10            | Information Technology | Rahul\n10            | Information Technology | Amit\n20            | Computer Science       | Priya\n30            | Data Science           | NULL\n40            | Biotechnology          | NULL`,
